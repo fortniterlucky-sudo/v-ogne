@@ -1,11 +1,11 @@
 * { box-sizing: border-box; margin: 0; }
-body {
+.cover {
   background: #761e13 url("images/paper.svg") center / 100% 100%;
   color: #ffe7cc;
   font: 16px Arial, sans-serif;
   min-height: 100svh;
   position: relative;
-  overflow-x: hidden;
+  overflow: hidden;
 }
 header, footer, .brand, nav, .actions, button, label {
   display: flex;
@@ -115,7 +115,7 @@ input:checked { background: none; }
 input:checked::after { content: "▶"; display: block; margin-left: 10px; line-height: 29px; }
 input:checked + span { font-size: 0; }
 input:checked + span::after { content: "Продолжить"; font-size: 12px; }
-body:has(input:checked) .pendant, body:has(input:checked) .shine { animation-play-state: paused; }
+
 
 /* Широкие экраны и планшеты */
 @media (min-aspect-ratio: 19/10) {
@@ -134,7 +134,7 @@ body:has(input:checked) .pendant, body:has(input:checked) .shine { animation-pla
 }
 /* На телефоне заголовок обрамляет подвеску сверху и снизу */
 @media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  body { background-size: auto 100%; }
+  .cover { background-size: auto 100%; }
   header { height: 58px; gap: 4vw; background: #40100b; left: 0; right: 0; padding: 0 4%; }
   .brand { font-size: 18px; gap: 4px; }
   nav button:last-child, .actions button:first-child { display: none; }
@@ -153,4 +153,163 @@ body:has(input:checked) .pendant, body:has(input:checked) .shine { animation-pla
 @media (prefers-reduced-motion: reduce) {
   .pendant, .shine { animation: none; }
   .shine, label { display: none; }
+}
+
+/* Обложка */
+html { scroll-behavior: smooth; }
+body { font-family: Arial, sans-serif; }
+a { color: inherit; text-decoration: none; }
+footer a { position: absolute; left: 50%; translate: -50%; animation: hint 2s ease-in-out infinite; }
+@keyframes hint { 50% { transform: translateY(6px); } }
+.start { animation: enter 1s ease-out; }
+.end { animation: enter 1s .15s backwards ease-out; --from: 16%; }
+section { animation: enter .85s .35s backwards; }
+@keyframes enter {
+  from { opacity: 0; transform: translateX(var(--from,-16%)); }
+}
+.brand svg { transform-origin: bottom; animation: fire 1.5s ease-in-out infinite alternate; }
+@keyframes fire { to { transform: skewX(-7deg) scaleY(.88); color: #ff9b57; } }
+.embers i {
+  position: absolute;
+  left: 8%;
+  bottom: -12px;
+  width: 3px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffcb87;
+  box-shadow: 0 0 8px #ff8026, 4vw 10vh 2px #ffad6e, -5vw 25vh 3px #ffd487;
+  animation: rise 8s linear infinite;
+}
+.embers i:nth-child(2) { left: 26%; animation-delay: -4s; }
+.embers i:nth-child(3) { left: 43%; animation-delay: -2s; }
+.embers i:nth-child(4) { left: 62%; animation-delay: -7s; }
+.embers i:nth-child(5) { left: 79%; animation-delay: -1s; }
+.embers i:nth-child(6) { left: 93%; animation-delay: -5s; }
+@keyframes rise {
+  0%,100% { opacity: 0; }
+  30% { opacity: .9; transform: translate(3vw,-34vh) rotate(25deg); }
+  70% { opacity: .5; transform: translate(-2vw,-78vh) rotate(-20deg); }
+  100% { transform: translate(2vw,-115vh); }
+}
+
+/* Веб-плакат */
+.scene {
+  min-height: 90svh;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7vw 5vw;
+  overflow: hidden;
+}
+.copy { width: 46%; position: relative; z-index: 1; }
+.copy small, .copy a { font: bold 14px monospace; text-transform: uppercase; letter-spacing: .08em; }
+.copy h2 { margin: .3em 0; font: 900 7.7vw/.94 "Arial Black", Arial, sans-serif; letter-spacing: -.055em; text-transform: uppercase; }
+.copy p { max-width: 34ch; text-wrap: pretty; }
+.copy a { display: inline-block; padding-bottom: 5px; border-bottom: 1px solid; }
+.copy a:hover { color: white; }
+@supports (animation-timeline: view()) {
+  .copy { animation: appear linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+}
+@keyframes appear { from { opacity: 0; transform: translateY(55px); } }
+
+/* Стрелки вращаются вокруг центра циферблата */
+.time { background: #f6e5cc; color: #301a11; }
+.time small { color: #992810; }
+.clock {
+  position: relative;
+  width: 44vw;
+  aspect-ratio: 1;
+  background: url(images/dial.svg) center/contain no-repeat;
+}
+.clock i, .clock::after {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  translate: -50%;
+  transform-origin: bottom;
+  background: currentColor;
+  border-radius: 99px;
+}
+.hour { height: 24%; width: 2%; rotate: -60deg; animation: turn 4320s linear infinite; }
+.minute { height: 38%; width: 1.1%; rotate: 45deg; animation: turn 360s linear infinite; }
+.clock .second { height: 46%; width: .6%; background: #b32e15; animation: turn 6s steps(60) infinite; }
+.clock::after { content: ""; width: 5%; aspect-ratio: 1; translate: -50% 50%; }
+@keyframes turn { to { transform: rotate(360deg); } }
+
+/* Два сцепленных колеса */
+.works { flex-direction: row-reverse; background: #211917; color: #f6e5cc; }
+.works small { color: #f4bd79; }
+.wheels { width: 46vw; position: relative; aspect-ratio: 1.45; transform: rotate(-28deg); }
+.wheels img { position: absolute; top: 50%; translate: 0 -50%; width: 61.29%; animation: turn 12s linear infinite; }
+.wheels img + img { width: 41.94%; right: 0; rotate: 7.5deg; animation: turn 8s linear infinite reverse; }
+
+/* Шесть масок на одной фотографии */
+.pieces { background: #8e2719 url(images/paper.svg) center/cover; color: #ffe7cc; }
+.assembly { width: 45vw; aspect-ratio: 596/520; position: relative; }
+.assembly::before, .assembly i {
+  position: absolute;
+  width: 100%;
+  aspect-ratio: 596/842;
+  bottom: -5%;
+  background: url(images/watch.png) center/contain no-repeat;
+  transform-origin: 50% 66%;
+  animation: assemble 7s ease-in-out infinite;
+}
+.assembly i:nth-child(1) {
+  clip-path: polygon(34% 43%,69% 43%,69% 52%,49% 55%);
+  --move: translate(0,-12%) rotate(-14deg);
+}
+.assembly i:nth-child(2) {
+  clip-path: polygon(57% 53%,69% 52%,79% 55%,72% 69%,66% 68%);
+  --move: translate(16%,-5%) rotate(16deg);
+}
+.assembly i:nth-child(3) {
+  clip-path: polygon(52% 82%,67% 70%,71% 71%,78% 84%,58% 89%,51% 84%);
+  --move: translate(11%,9%) rotate(-12deg);
+}
+.assembly i:nth-child(4) {
+  clip-path: polygon(26% 68%,45% 72%,52% 85%,25% 84%);
+  --move: translate(-14%,8%) rotate(12deg);
+}
+.assembly i:nth-child(5) {
+  clip-path: polygon(23% 65%,31% 45%,40% 47%,48% 59%,37% 69%);
+  --move: translate(-16%,-5%) rotate(-13deg);
+}
+.assembly i:nth-child(6) {
+  clip-path: polygon(48% 59%,68% 69%,52% 76%,45% 71%);
+  --move: rotate(35deg) scale(1.18);
+}
+@keyframes assemble {
+  0%, 18%, 90%, 100% { transform: none; }
+  45%, 62% { transform: var(--move); }
+}
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  footer > span { display: none; }
+  footer a { position: static; translate: none; }
+  .scene { flex-direction: column; justify-content: center; gap: 7vw; padding: 14vw 6vw; }
+  .copy { width: 100%; }
+  .copy h2 { font-size: 14.8vw; }
+  .clock, .assembly, .wheels { width: 84vw; }
+  .wheels { margin: 8vw 0; }
+}
+body:has(input:checked) * { animation-play-state: paused !important; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body * { animation: none !important; }
+  .embers { display: none; }
+}
+/* Основа механизма остаётся под осколками */
+.assembly::before {
+  content: "";
+  clip-path: polygon(41% 49%, 49% 54%, 57% 53%, 66% 68%, 70% 69%, 67% 71%, 53% 81%, 52% 84%, 45% 72%, 31% 68%, 37% 69%, 48% 59%);
+  animation: hide-base 7s ease-in-out infinite;
+}
+body:has(input:checked) .copy { animation: none; }
+@keyframes hide-base {
+  0%,18%,90%,100% { opacity: 1; }
+  28%,80% { opacity: 0; }
+}
+body:has(input:checked) .assembly::before { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  .assembly::before { animation: none; }
 }

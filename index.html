@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="cover" id="top">
   <header>
     <div class="brand">
       <svg viewBox="0 0 36 40" aria-hidden="true">
@@ -31,6 +32,7 @@
   </header>
 
   <main>
+    <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <h1>
       <img class="start" src="images/start.svg" alt="All good things">
       <img class="end" src="images/end.svg" alt="must come to an end">
@@ -50,7 +52,41 @@
 
   <footer>
     <label><input type="checkbox" aria-label="Пауза анимации"><span>Пауза</span></label>
+    <a href="#time">Листай вниз ↓</a>
     <span>Коллекция № 01 &nbsp; / &nbsp; 2026</span>
   </footer>
+</div>
+  <article class="scene time" id="time">
+    <div class="copy">
+      <small>01 / 03 &nbsp; Циферблат</small>
+      <h2>Ход<br>времени</h2>
+      <p>Когда-то эти цифры отсчитывали часы. Теперь они украшают кулон.</p>
+    </div>
+    <div class="clock" aria-hidden="true">
+      <i class="hour"></i><i class="minute"></i><i class="second"></i>
+    </div>
+  </article>
+  <article class="scene works">
+    <div class="copy">
+      <small>02 / 03 &nbsp; Механизм</small>
+      <h2>Внутри<br>часов</h2>
+      <p>У большого колеса 36 зубцов, у малого — 24. За два оборота большого колеса малое делает три.</p>
+    </div>
+    <div class="wheels" aria-hidden="true">
+      <img src="images/wheel36.svg" alt="">
+      <img src="images/wheel24.svg" alt="">
+    </div>
+  </article>
+  <article class="scene pieces">
+    <div class="copy">
+      <small>03 / 03 &nbsp; Сборка</small>
+      <h2>Шесть<br>частей</h2>
+      <p>Между фрагментами циферблата видны латунные шестерёнки. В центре осталось отверстие для стрелок.</p>
+      <a href="#top">К кулону ↑</a>
+    </div>
+    <div class="assembly" aria-hidden="true">
+      <i></i><i></i><i></i><i></i><i></i><i></i>
+    </div>
+  </article>
 </body>
 </html>
