@@ -1,5 +1,3 @@
-body { margin: 0; }
-
 section {
   height: 100svh;
   display: grid;
@@ -12,7 +10,7 @@ section > *, .parts div {
   grid-area: 1 / 1;
 }
 
-.fire { background: #761e13 url(images/paper.svg) center / cover; }
+.fire { background: #761e13 url(../images/paper.svg) center / cover; }
 
 .chain {
   display: grid;
@@ -52,7 +50,7 @@ section > *, .parts div {
 
 .sparks {
   place-self: stretch;
-  background: url(images/sparks.svg) repeat;
+  background: url(../images/sparks.svg) repeat;
   animation: rise 8s linear infinite;
 }
 
@@ -71,7 +69,7 @@ section > *, .parts div {
   display: grid;
   grid-template: 50% 50% / 100%;
   place-items: end center;
-  background: url(images/dial.svg) center / contain no-repeat;
+  background: url(../images/dial.svg) center / contain no-repeat;
 }
 
 .clock div {
@@ -130,7 +128,7 @@ section > *, .parts div {
 }
 
 .parts div {
-  background: url(images/watch.png) center / contain no-repeat;
+  background: url(../images/watch.png) center / contain no-repeat;
   transform-origin: 50% 66%;
   animation: split 7s ease-in-out infinite;
 }
