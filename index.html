@@ -1,92 +1,48 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>В огне — кулон «Время»</title>
+  <title>В огне</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="cover" id="top">
-  <header>
-    <div class="brand">
-      <svg viewBox="0 0 36 40" aria-hidden="true">
-        <path d="M18 2C20 13 6 16 6 26a12 12 0 0 0 24 0c0-6-3-9-4-10 0 4-2 6-3 6 2-9-1-15-5-20Z"/>
-        <path d="M18 19c0 5-6 7-6 12a6 6 0 0 0 12 0c0-4-4-6-6-12Z"/>
-      </svg>
-      В ОГНЕ
+  <!-- 1. Кулон и искры -->
+  <section class="fire">
+    <div class="sparks"></div>
+    <div class="chain">
+      <img src="images/watch.png" alt="Кулон на цепочке">
+      <span class="star"></span>
     </div>
-    <nav aria-label="Меню">
-      <button>Каталог</button>
-      <button>О мастерской</button>
-    </nav>
-    <div class="actions">
-      <button aria-label="Избранное">
-        <svg viewBox="0 0 24 24"><path d="M12 21 3.6 12C-2 5 7 0 12 6.5 17 0 26 5 20.4 12Z"/></svg>
-      </button>
-      <button>
-        <svg viewBox="0 0 24 24"><path d="M4 8H20L21 22H3ZM8 10V6a4 4 0 0 1 8 0v4"/></svg>
-        Корзина (0)
-      </button>
-    </div>
-  </header>
+  </section>
 
-  <main>
-    <div class="embers" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <h1>
-      <img class="start" src="images/start.svg" alt="All good things">
-      <img class="end" src="images/end.svg" alt="must come to an end">
-    </h1>
-    <section>
-      <h2>Кулон «Время»</h2>
-      <p>Собран вручную из фрагментов <br>циферблата и деталей часового механизма.</p>
-      <button class="buy">Купить
-        <svg viewBox="0 0 32 18"><path d="M1 9h29m-8-8 8 8-8 8"/></svg>
-      </button>
-    </section>
-    <div class="pendant">
-      <img src="images/watch.png" alt="Кулон из осколков циферблата на серебристой цепочке">
-      <span class="shine"></span>
+  <!-- 2. Часы -->
+  <section class="time">
+    <div class="clock">
+      <div class="hour"></div>
+      <div class="minute"></div>
+      <div class="second"></div>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    <label><input type="checkbox" aria-label="Пауза анимации"><span>Пауза</span></label>
-    <a href="#time">Листай вниз ↓</a>
-    <span>Коллекция № 01 &nbsp; / &nbsp; 2026</span>
-  </footer>
-</div>
-  <article class="scene time" id="time">
-    <div class="copy">
-      <small>01 / 03 &nbsp; Циферблат</small>
-      <h2>Ход<br>времени</h2>
-      <p>Когда-то эти цифры отсчитывали часы. Теперь они украшают кулон.</p>
+  <!-- 3. Шестерёнки -->
+  <section class="mechanism">
+    <div class="gears">
+      <img class="big" src="images/wheel36.svg" alt="">
+      <img class="small" src="images/wheel24.svg" alt="">
     </div>
-    <div class="clock" aria-hidden="true">
-      <i class="hour"></i><i class="minute"></i><i class="second"></i>
+  </section>
+
+  <!-- 4. Сборка кулона -->
+  <section class="fire">
+    <div class="parts">
+      <div class="top"></div>
+      <div class="right"></div>
+      <div class="bottom-right"></div>
+      <div class="bottom-left"></div>
+      <div class="left"></div>
+      <div class="center"></div>
     </div>
-  </article>
-  <article class="scene works">
-    <div class="copy">
-      <small>02 / 03 &nbsp; Механизм</small>
-      <h2>Внутри<br>часов</h2>
-      <p>У большого колеса 36 зубцов, у малого — 24. За два оборота большого колеса малое делает три.</p>
-    </div>
-    <div class="wheels" aria-hidden="true">
-      <img src="images/wheel36.svg" alt="">
-      <img src="images/wheel24.svg" alt="">
-    </div>
-  </article>
-  <article class="scene pieces">
-    <div class="copy">
-      <small>03 / 03 &nbsp; Сборка</small>
-      <h2>Шесть<br>частей</h2>
-      <p>Между фрагментами циферблата видны латунные шестерёнки. В центре осталось отверстие для стрелок.</p>
-      <a href="#top">К кулону ↑</a>
-    </div>
-    <div class="assembly" aria-hidden="true">
-      <i></i><i></i><i></i><i></i><i></i><i></i>
-    </div>
-  </article>
+  </section>
 </body>
 </html>
