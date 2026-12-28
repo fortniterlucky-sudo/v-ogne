@@ -31,9 +31,14 @@ section > *, .parts div {
   height: 74%;
   align-self: start;
   margin-top: 9.5%;
-  color: #181514;
+  color: #000;
   font: 900 8.35cqw/.91 "Arial Black", Arial, sans-serif;
   letter-spacing: -.065em;
+}
+
+.poster h1 span, .poster h1 em {
+  color: #000;
+  -webkit-text-fill-color: #000;
 }
 
 .intro { text-align: right; justify-self: start; }
@@ -414,16 +419,13 @@ section > *, .parts div {
 
 @media (max-aspect-ratio: 5/4) {
   .quote, .notes, .motto { display: none; }
-  .poster > * { grid-area: 1 / 1; }
-
-.poster h1 {
+  .poster h1 {
     margin: 0;
     height: 88%;
     align-self: center;
     font-size: min(15vw, 10svh);
   }
   .outro { font-size: .96em; }
-  .outro em { color: #fae5cf; }
   .chain { height: min(80svh, 160vw); }
   .scene h2 { height: 78%; font-size: min(17vw, 13svh); }
   .orbit, .gears { width: min(84vw, 54svh); }
