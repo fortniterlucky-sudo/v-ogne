@@ -41,6 +41,17 @@ section > *, .parts div {
   -webkit-text-fill-color: #000;
 }
 
+@media (forced-colors: none) {
+  .poster h1 {
+    filter: brightness(0);
+  }
+
+  .poster h1 ::selection {
+    background: rgba(0, 0, 0, .3);
+    color: #000;
+  }
+}
+
 .intro { text-align: right; justify-self: start; }
 .outro { text-align: right; place-self: end; font-size: .9em; }
 
