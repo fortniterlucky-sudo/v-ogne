@@ -9,7 +9,6 @@ section {
   position: relative;
 }
 
-/* Качаем цепочку вокруг её верхнего края */
 .fire { background: #761e13 url(images/paper.svg) center / cover; }
 
 .chain {
@@ -29,7 +28,6 @@ section {
   to   { transform: rotate(5deg); }
 }
 
-/* Блик на металле */
 .star {
   position: absolute;
   top: 40%;
@@ -46,7 +44,6 @@ section {
   80% { transform: scale(1) rotate(90deg); }
 }
 
-/* Двигаем повторяющийся фон ровно на один узор */
 .sparks {
   position: absolute;
   inset: 0;
@@ -58,7 +55,6 @@ section {
   to { background-position: 0 -480px; }
 }
 
-/* Одна анимация для всех стрелок и колёс */
 @keyframes turn {
   to { transform: rotate(360deg); }
 }
@@ -93,7 +89,6 @@ section {
   background: #301b14;
 }
 
-/* Малое колесо крутится быстрее и в обратную сторону */
 .mechanism { background: radial-gradient(#44281c, #191313); }
 .gears {
   width: min(91vw, 100svh);
@@ -110,7 +105,6 @@ section {
 .big { width: 61.29%; animation: turn 12s linear infinite; }
 .small { width: 41.94%; margin-left: -3.23%; rotate: 7.5deg; animation: turn 8s linear infinite reverse; }
 
-/* Показываем только нужный кусочек одной и той же фотографии */
 .parts {
   position: relative;
   width: min(95vw, 90svh);
@@ -151,7 +145,6 @@ section {
   --move: rotate(35deg) scale(1.2);
 }
 
-/* У каждой части своё направление, а время движения общее */
 @keyframes split {
   0%, 20%, 90%, 100% { transform: none; }
   45%, 65% { transform: var(--move); }
