@@ -157,6 +157,7 @@ section {
   45%, 65% { transform: var(--move); }
 }
 
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; }
 }
