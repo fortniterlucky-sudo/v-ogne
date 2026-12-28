@@ -32,7 +32,7 @@ section > *, .parts div {
   align-self: start;
   margin-top: 9.5%;
   color: #000;
-  font: 900 8.35cqw/.91 "Arial Black", Arial, sans-serif;
+  font: 900 8.1cqw/.91 "Arial Black", Arial, sans-serif;
   letter-spacing: -.065em;
 }
 
@@ -53,13 +53,13 @@ section > *, .parts div {
 }
 
 .intro { text-align: right; justify-self: start; }
-.outro { text-align: right; place-self: end; font-size: .9em; }
+.outro { text-align: right; place-self: end; font-size: .79em; }
 
 .outro em {
   display: inline-block;
-  font: italic 1.12em/.8 Georgia, serif;
-  letter-spacing: -.09em;
-  rotate: -8deg;
+  font: italic 1.13em/1.15 Georgia, serif;
+  letter-spacing: -.06em;
+  rotate: -6deg;
 }
 
 .motto, .notes {
@@ -163,20 +163,23 @@ section > *, .parts div {
 }
 
 .scene h2 {
+  z-index: 1;
   width: 90%;
   height: 72%;
   display: grid;
   place-items: start;
-  font: 900 min(10vw, 19svh)/.9 "Arial Black", Arial, sans-serif;
+  font: 900 min(8.1vw, 15svh)/.9 "Arial Black", Arial, sans-serif;
   letter-spacing: -.075em;
   text-transform: uppercase;
 }
 
 .scene em {
+  white-space: nowrap;
+  letter-spacing: -.055em;
   place-self: end;
-  font: italic 1.05em/.94 Georgia, serif;
+  font: italic .94em/.94 Georgia, serif;
   text-transform: lowercase;
-  margin-right: 1.5vw;
+  margin-right: 0;
   rotate: -7deg;
 }
 
@@ -298,6 +301,9 @@ section > *, .parts div {
 }
 
 .mechanism em { color: #f2ba76; }
+@media (min-aspect-ratio: 5/4) {
+  .mechanism em, .fire.scene em { font-size: .79em; }
+}
 
 .gears {
   width: min(47vw, 80svh);
@@ -419,7 +425,7 @@ section > *, .parts div {
 }
 
 @media (max-width: 970px), (max-height: 500px) {
-  .quote { width: 32%; margin-top: 27cqw; }
+  .quote { width: 29%; margin-top: 27cqw; font-size: 1.28cqw; }
   .quote p + p { margin-top: .65em; }
   .notes { margin-bottom: 1%; }
 }
@@ -429,16 +435,17 @@ section > *, .parts div {
 }
 
 @media (max-aspect-ratio: 5/4) {
+  .poster h1 { z-index: 1; }
   .quote, .notes, .motto { display: none; }
   .poster h1 {
     margin: 0;
     height: 88%;
     align-self: center;
-    font-size: min(15vw, 10svh);
+    font-size: min(15vw, 9svh);
   }
-  .outro { font-size: .96em; }
+  .outro { font-size: .80em; }
   .chain { height: min(80svh, 160vw); }
-  .scene h2 { height: 78%; font-size: min(17vw, 13svh); }
+  .scene h2 { height: 78%; font-size: min(14vw, 11svh); }
   .orbit, .gears { width: min(84vw, 54svh); }
   .clock { width: min(72vw, 46svh); }
   .parts { width: min(94vw, 62svh); }
